@@ -21,16 +21,57 @@ function ResetPassword() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
+  const [checking, setChecking] = useState(true);
   const [valid, setValid] = useState(false);
 
   useEffect(() => {
-    const hash = window.location.hash;
-    const params = new URLSearchParams(hash.replace(/^#/, ""));
-    if (params.get("type") === "recovery" && params.get("access_token")) {
-      setValid(true);
-    } else {
-      setValid(false);
+    let active = true;
+
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!active) return;
+      if (event === "PASSWORD_RECOVERY" || (session && event === "SIGNED_IN")) {
+        setValid(true);
+        setChecking(false);
+      }
+    });
+
+    async function verifyRecoveryLink() {
+      // 1. Check PKCE `?code=...` flow (default in Supabase v2).
+      const searchParams = new URLSearchParams(window.location.search);
+      const code = searchParams.get("code");
+      if (code) {
+        const { error } = await supabase.auth.exchangeCodeForSession(code);
+        if (!active) return;
+        if (!error) {
+          setValid(true);
+          setChecking(false);
+          return;
+        }
+      }
+
+      // 2. Check legacy hash `#type=recovery&access_token=...` flow.
+      const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+      if (hashParams.get("type") === "recovery" && hashParams.get("access_token")) {
+        const { data } = await supabase.auth.getSession();
+        if (!active) return;
+        setValid(Boolean(data.session));
+        setChecking(false);
+        return;
+      }
+
+      // 3. Already exchanged into an active recovery session.
+      const { data } = await supabase.auth.getSession();
+      if (!active) return;
+      setValid(Boolean(data.session));
+      setChecking(false);
     }
+
+    verifyRecoveryLink();
+
+    return () => {
+      active = false;
+      sub.subscription.unsubscribe();
+    };
   }, []);
 
   async function onSubmit(e: React.FormEvent) {
@@ -66,7 +107,12 @@ function ResetPassword() {
           <h1 className="font-display text-3xl font-semibold">Set new password</h1>
           <p className="text-sm text-muted-foreground mt-1">Choose a strong password for your Lumen account.</p>
 
-          {!valid ? (
+          {checking ? (
+            <div className="mt-8 rounded-2xl p-6 glass flex items-center gap-3 text-sm text-muted-foreground">
+              <Loader2 className="h-4 w-4 animate-spin" />
+              Verifying reset link…
+            </div>
+          ) : !valid ? (
             <div className="mt-8 rounded-2xl p-6 glass">
               <p className="text-sm text-destructive">This reset link is invalid or has expired.</p>
               <Link to="/forgot-password" className="mt-4 inline-block text-sm text-primary hover:underline">Request a new link</Link>

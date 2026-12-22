@@ -6,6 +6,7 @@ import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { MouseGlow } from "@/components/site/MouseGlow";
 import { Reveal } from "@/components/site/Reveal";
+import { draftStore } from "@/lib/studio-store";
 import s1 from "@/assets/showcase-1.jpg";
 import s2 from "@/assets/showcase-2.jpg";
 import s3 from "@/assets/showcase-3.jpg";
@@ -85,6 +86,7 @@ function Hero() {
               />
               <Link
                 to="/generate"
+                onClick={() => draftStore.set({ prompt })}
                 className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-b from-crimson to-primary text-sm font-medium hover:brightness-110 transition"
               >
                 Generate <ArrowRight className="h-4 w-4" />

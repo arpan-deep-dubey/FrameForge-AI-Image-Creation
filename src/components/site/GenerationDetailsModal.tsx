@@ -1,26 +1,26 @@
 import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
-import { X, Copy, Wand2, Download, Heart, Check, Calendar } from "lucide-react";
-import { studio, downloadImage, type Generation } from "@/lib/studio-store";
-
-function parseMeta(prompt: string) {
-  const parts = prompt.split(" · ");
-  return {
-    text: parts[0] ?? prompt,
-    style: parts[1] ?? "Cinematic",
-    ratio: parts[2] ?? "1:1",
-  };
-}
+import { X, Copy, Wand2, Download, Heart, Check, Calendar, Trash2 } from "lucide-react";
+import { downloadImage, draftStore } from "@/lib/studio-store";
+import {
+  modelDisplayName,
+  type AspectRatioId,
+  type StylePreset,
+} from "@/lib/generation-config";
+import type { StudioGeneration } from "@/lib/studio-api.functions";
+import { useDeleteGeneration, useToggleFavorite } from "@/hooks/useStudioData";
 
 export function GenerationDetailsModal({
   generation,
   onClose,
 }: {
-  generation: Generation | null;
+  generation: StudioGeneration | null;
   onClose: () => void;
 }) {
   const [copied, setCopied] = useState(false);
+  const toggleFav = useToggleFavorite();
+  const deleteGen = useDeleteGeneration();
 
   useEffect(() => {
     if (!generation) return;
@@ -34,22 +34,25 @@ export function GenerationDetailsModal({
     };
   }, [generation, onClose]);
 
-  const meta = generation ? parseMeta(generation.prompt) : null;
-
   const copyPrompt = async () => {
-    if (!meta) return;
+    if (!generation) return;
     try {
-      await navigator.clipboard.writeText(meta.text);
+      await navigator.clipboard.writeText(generation.prompt);
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
     } catch {
-      // ignore
+      // clipboard blocked
     }
+  };
+
+  const handleDelete = () => {
+    if (!generation || deleteGen.isPending) return;
+    deleteGen.mutate(generation.id, { onSuccess: onClose });
   };
 
   return (
     <AnimatePresence>
-      {generation && meta && (
+      {generation && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -73,33 +76,34 @@ export function GenerationDetailsModal({
               <X className="h-4 w-4" />
             </button>
 
-            <div className="relative bg-black/40 grid place-items-center min-h-[320px]">
+            <div className="relative bg-black/40 grid place-items-center min-h-[260px] md:min-h-[320px] overflow-hidden">
               <img
-                src={generation.src}
-                alt={meta.text}
-                className="w-full h-full object-cover md:max-h-[90vh]"
+                src={generation.imageUrl}
+                alt={generation.prompt}
+                className="w-full h-full object-contain md:max-h-[90vh]"
               />
-              <div className="absolute -inset-20 bg-crimson/10 blur-3xl -z-0 pointer-events-none" />
             </div>
 
-            <div className="p-8 flex flex-col gap-6 overflow-y-auto">
+            <div className="p-6 sm:p-8 flex flex-col gap-6 overflow-y-auto">
               <div>
                 <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">Prompt</p>
-                <p className="font-display text-lg leading-relaxed">{meta.text}</p>
+                <p className="font-display text-lg leading-relaxed">{generation.prompt}</p>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-xl p-4 glass">
                   <p className="text-[10px] uppercase tracking-widest text-muted-foreground">Style</p>
-                  <p className="mt-1 text-sm font-medium">{meta.style}</p>
+                  <p className="mt-1 text-sm font-medium">{generation.style}</p>
                 </div>
                 <div className="rounded-xl p-4 glass">
                   <p className="text-[10px] uppercase tracking-widest text-muted-foreground">Aspect ratio</p>
-                  <p className="mt-1 text-sm font-medium">{meta.ratio}</p>
+                  <p className="mt-1 text-sm font-medium">
+                    {generation.aspectRatio} · {generation.width}×{generation.height}
+                  </p>
                 </div>
                 <div className="rounded-xl p-4 glass">
                   <p className="text-[10px] uppercase tracking-widest text-muted-foreground">Model</p>
-                  <p className="mt-1 text-sm font-medium">Lumen v4</p>
+                  <p className="mt-1 text-sm font-medium">{modelDisplayName(generation.model)}</p>
                 </div>
                 <div className="rounded-xl p-4 glass">
                   <p className="text-[10px] uppercase tracking-widest text-muted-foreground flex items-center gap-1">
@@ -120,7 +124,11 @@ export function GenerationDetailsModal({
                 <Link
                   to="/generate"
                   onClick={() => {
-                    studio.setDraftPrompt(meta.text);
+                    draftStore.set({
+                      prompt: generation.prompt,
+                      style: generation.style as StylePreset,
+                      aspectRatio: generation.aspectRatio as AspectRatioId,
+                    });
                     onClose();
                   }}
                   className="w-full py-3 rounded-xl bg-gradient-to-b from-crimson to-primary text-sm font-medium glow-crimson hover:brightness-110 transition inline-flex items-center justify-center gap-2"
@@ -131,24 +139,39 @@ export function GenerationDetailsModal({
                 <div className="grid grid-cols-3 gap-2">
                   <button
                     onClick={copyPrompt}
-                    className="py-2.5 rounded-xl glass text-xs font-medium hover:text-primary inline-flex items-center justify-center gap-2"
+                    className="py-2.5 rounded-xl glass text-xs font-medium hover:text-primary inline-flex items-center justify-center gap-1.5"
                   >
-                    {copied ? <><Check className="h-3.5 w-3.5" /> Copied</> : <><Copy className="h-3.5 w-3.5" /> Copy prompt</>}
+                    {copied ? <><Check className="h-3.5 w-3.5" /> Copied</> : <><Copy className="h-3.5 w-3.5" /> Copy</>}
                   </button>
                   <button
-                    onClick={() => studio.toggleFavorite(generation.id)}
-                    className={`py-2.5 rounded-xl glass text-xs font-medium hover:text-primary inline-flex items-center justify-center gap-2 ${generation.favorite ? "text-primary" : ""}`}
+                    onClick={() => toggleFav.mutate({ id: generation.id, favorite: !generation.favorite })}
+                    className={`py-2.5 rounded-xl glass text-xs font-medium hover:text-primary inline-flex items-center justify-center gap-1.5 ${generation.favorite ? "text-primary" : ""}`}
                   >
                     <Heart className="h-3.5 w-3.5" fill={generation.favorite ? "currentColor" : "none"} />
                     {generation.favorite ? "Saved" : "Favorite"}
                   </button>
                   <button
-                    onClick={() => downloadImage(generation.src, `lumen-${generation.id}.jpg`)}
-                    className="py-2.5 rounded-xl glass text-xs font-medium hover:text-primary inline-flex items-center justify-center gap-2"
+                    onClick={() =>
+                      downloadImage(
+                        generation.imageUrl,
+                        `frameforge-${generation.id.slice(0, 8)}`,
+                        generation.contentType,
+                      )
+                    }
+                    className="py-2.5 rounded-xl glass text-xs font-medium hover:text-primary inline-flex items-center justify-center gap-1.5"
                   >
                     <Download className="h-3.5 w-3.5" /> Download
                   </button>
                 </div>
+
+                <button
+                  onClick={handleDelete}
+                  disabled={deleteGen.isPending}
+                  className="w-full py-2 rounded-xl text-xs text-destructive hover:bg-destructive/10 transition inline-flex items-center justify-center gap-1.5 disabled:opacity-60"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  {deleteGen.isPending ? "Deleting…" : "Delete creation"}
+                </button>
               </div>
             </div>
           </motion.div>

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Sparkles, Github, Twitter, Youtube } from "lucide-react";
+import { Sparkles } from "lucide-react";
 
 export function Footer() {
   return (
@@ -13,27 +13,47 @@ export function Footer() {
             <span className="font-display text-lg font-semibold">Lumen</span>
           </div>
           <p className="mt-4 text-sm text-muted-foreground max-w-xs">
-            Cinematic AI image generation for creators, studios, and teams building the next generation of visual work.
+            FrameForge AI Image Creation — cinematic text-to-image generation powered by Cloudflare Workers AI and Supabase.
           </p>
-          <div className="mt-6 flex gap-3">
-            {[Twitter, Github, Youtube].map((Icon, i) => (
-              <a key={i} href="#" className="h-9 w-9 grid place-items-center rounded-lg glass hover:text-primary transition">
-                <Icon className="h-4 w-4" />
-              </a>
-            ))}
-          </div>
         </div>
         {[
-          { title: "Product", links: [["Features","/features"],["Pricing","/pricing"],["Generate","/generate"],["API","/api"]] },
-          { title: "Company", links: [["About","#"],["Blog","#"],["Careers","#"],["Press","#"]] },
-          { title: "Legal", links: [["Privacy","/privacy"],["Terms","/terms"],["License","#"],["Security","#"]] },
+          {
+            title: "Product",
+            links: [
+              ["Features", "/features"],
+              ["Pricing", "/pricing"],
+              ["Generate", "/generate"],
+              ["API", "/api"],
+            ],
+          },
+          {
+            title: "Studio",
+            links: [
+              ["Dashboard", "/dashboard"],
+              ["My Creations", "/history"],
+              ["Profile", "/profile"],
+              ["Settings", "/settings"],
+            ],
+          },
+          {
+            title: "Legal",
+            links: [
+              ["Privacy", "/privacy"],
+              ["Terms", "/terms"],
+            ],
+          },
         ].map((col) => (
           <div key={col.title}>
             <h4 className="text-sm font-semibold mb-4">{col.title}</h4>
             <ul className="space-y-2.5">
               {col.links.map(([label, href]) => (
                 <li key={label}>
-                  <Link to={href} className="text-sm text-muted-foreground hover:text-foreground transition">{label}</Link>
+                  <Link
+                    to={href}
+                    className="text-sm text-muted-foreground hover:text-foreground transition"
+                  >
+                    {label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -42,8 +62,8 @@ export function Footer() {
       </div>
       <div className="border-t border-border/60 py-6">
         <div className="mx-auto max-w-7xl px-6 flex flex-wrap items-center justify-between gap-4 text-xs text-muted-foreground">
-          <p>© 2026 Lumen AI, Inc. All rights reserved.</p>
-          <p>Made for creators who chase the impossible.</p>
+          <p>© 2026 FrameForge (Lumen). All rights reserved.</p>
+          <p>Built on free-tier Cloudflare Workers AI & Supabase.</p>
         </div>
       </div>
     </footer>

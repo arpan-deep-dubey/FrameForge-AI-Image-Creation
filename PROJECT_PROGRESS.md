@@ -2,7 +2,7 @@
 
 > **Project brand in UI:** Lumen (`FrameForge-AI-Image-Creation` repository)  
 > **Last updated:** 2026-12-22  
-> **Current phase:** Phase 1 Complete / Phase 2 Ready (waiting for GitHub repository URL to push initial backup)
+> **Current phase:** Phase 3, 4 & 5 code complete — Ready for manual free Supabase & Cloudflare setup, live testing, and deployment.
 
 ---
 
@@ -11,13 +11,13 @@
 | Phase | Description | Status |
 | :--- | :--- | :--- |
 | **Phase 1** | Audit the existing project | Completed |
-| **Phase 2** | Push existing project backup to GitHub | Waiting for GitHub repo URL |
-| **Phase 3** | Complete application features (replace mocks with real AI + DB) | Pending |
-| **Phase 4** | Backend, SQL schema, security, credits & rate limiting | Pending |
-| **Phase 5** | Technology & skill tracking (`TECHNOLOGIES.md`) | Pending |
-| **Phase 6** | Testing, responsiveness, and security verification | Pending |
+| **Phase 2** | Push existing project backup to GitHub | Completed (`80e02b0` on `main`) |
+| **Phase 3** | Complete application features (replace mocks with real AI + DB) | Code complete (needs live keys for E2E test) |
+| **Phase 4** | Backend, SQL schema, security, credits & rate limiting | Code complete (needs SQL migration run on Supabase) |
+| **Phase 5** | Technology & skill tracking (`TECHNOLOGIES.md`) | Completed |
+| **Phase 6** | Testing, responsiveness, and security verification | Build + TS check passed; live E2E pending credentials |
 | **Phase 7** | Professional `README.md` & milestone commits | Pending |
-| **Phase 8** | Free-tier deployment preparation & approval | Pending |
+| **Phase 8** | Free-tier deployment preparation & approval | Config ready (`wrangler.jsonc`); pending account setup & approval |
 | **Phase 9** | Interview prep, Hinglish walkthrough & resume bullets | Pending |
 
 ---

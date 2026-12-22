@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import s1 from "@/assets/showcase-1.jpg";
 import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable/index";
 
 type AuthSearch = { redirect?: string };
 
@@ -57,15 +56,20 @@ export function AuthShell({ title, subtitle, mode }: { title: string; subtitle: 
     setLoading(true);
     try {
       if (mode === "signup") {
-        const { error: err } = await supabase.auth.signUp({
+        const { data, error: err } = await supabase.auth.signUp({
           email,
           password,
           options: {
-            emailRedirectTo: window.location.origin,
+            emailRedirectTo: `${window.location.origin}/login`,
             data: { display_name: name.trim() || email.split("@")[0], full_name: name.trim() },
           },
         });
         if (err) throw err;
+        if (!data.session) {
+          toast.success("Account created! Check your email to confirm your address before signing in.");
+          navigate({ to: "/login", replace: true });
+          return;
+        }
         toast.success("Welcome to Lumen");
       } else {
         const { error: err } = await supabase.auth.signInWithPassword({ email, password });
@@ -86,17 +90,18 @@ export function AuthShell({ title, subtitle, mode }: { title: string; subtitle: 
     setError(null);
     setGoogleLoading(true);
     try {
-      const result = await lovable.auth.signInWithOAuth("google", {
-        redirect_uri: window.location.origin,
+      const redirectUrl = `${window.location.origin}${destination}`;
+      const { error: err } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: redirectUrl,
+        },
       });
-      if (result.error) throw result.error;
-      if (result.redirected) return;
-      navigate({ to: destination, replace: true });
+      if (err) throw err;
     } catch (err) {
       const message = err instanceof Error ? err.message : "Google sign-in failed";
       setError(message);
       toast.error(message);
-    } finally {
       setGoogleLoading(false);
     }
   }
