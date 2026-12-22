@@ -103,7 +103,7 @@ function Dashboard() {
             <Wand2 className="h-8 w-8 text-primary mb-4" />
             <h2 className="font-display text-3xl font-semibold">Start a new generation</h2>
             <p className="text-sm text-muted-foreground mt-2 max-w-md">
-              Describe your vision and render real AI images with Cloudflare Workers AI (FLUX.1 Schnell & SDXL Lightning).
+              Describe your vision and render real AI images with Cloudflare Workers AI (FLUX.1 Schnell & FLUX.2 Klein 4B).
             </p>
             <div className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary">
               Open generator <ArrowUpRight className="h-4 w-4" />

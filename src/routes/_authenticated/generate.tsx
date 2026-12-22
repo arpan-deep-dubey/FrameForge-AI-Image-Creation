@@ -152,20 +152,26 @@ function Generate() {
 
           <div className="rounded-2xl p-5 glass">
             <label className="text-xs uppercase tracking-widest text-muted-foreground">Quality (diffusion steps)</label>
-            <div className="mt-3 grid grid-cols-3 gap-2">
-              {STEP_OPTIONS.map((opt) => (
-                <button
-                  type="button"
-                  key={opt.value}
-                  onClick={() => setSteps(opt.value)}
-                  className={`py-2 px-2 text-[11px] rounded-lg transition ${
-                    steps === opt.value ? "bg-gradient-to-b from-crimson to-primary" : "glass hover:text-primary"
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
+            {spec.supportsSteps ? (
+              <div className="mt-3 grid grid-cols-3 gap-2">
+                {STEP_OPTIONS.map((opt) => (
+                  <button
+                    type="button"
+                    key={opt.value}
+                    onClick={() => setSteps(opt.value)}
+                    className={`py-2 px-2 text-[11px] rounded-lg transition ${
+                      steps === opt.value ? "bg-gradient-to-b from-crimson to-primary" : "glass hover:text-primary"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <p className="mt-2.5 text-xs text-muted-foreground">
+                Fixed 4-step distilled inference — {spec.modelLabel} does not accept custom step counts.
+              </p>
+            )}
           </div>
 
           {errorMsg && (
@@ -219,7 +225,7 @@ function Generate() {
                       <RefreshCw className="h-7 w-7 mx-auto animate-spin text-primary" />
                       <p className="mt-3 text-sm font-medium">Rendering with {spec.modelLabel}…</p>
                       <p className="mt-1 text-xs text-muted-foreground">
-                        {spec.description} · {steps} steps
+                        {spec.description} · {spec.supportsSteps ? steps : 4} steps
                       </p>
                     </div>
                   </div>

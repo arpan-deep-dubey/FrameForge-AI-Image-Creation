@@ -6,21 +6,23 @@ export const RATE_LIMIT_MAX_REQUESTS = 6;
 export const SIGNED_URL_EXPIRY_SECONDS = 3600; // 1 hour
 
 /**
- * Verified Cloudflare Workers AI free-tier text-to-image models:
+ * Verified active Cloudflare Workers AI free-tier text-to-image models
+ * (verified live on 2026-12-22):
  *
  * 1. `@cf/black-forest-labs/flux-1-schnell`
- *    - Best quality on Cloudflare free tier
- *    - Accepts ONLY `prompt` (1–2048 chars) and `steps` (1–8, default 4)
+ *    - Cheapest daily Neuron usage on Cloudflare free tier
+ *    - Accepts JSON `{ prompt, steps }` (`steps` 1–8, default 4)
  *    - Natively outputs square 1024×1024 JPEG (base64 JSON)
  *    - Does NOT support custom width/height or aspect ratios
  *
- * 2. `@cf/bytedance/stable-diffusion-xl-lightning`
- *    - Genuinely accepts `width` (256–2048), `height` (256–2048), `num_steps` (1–20), `negative_prompt`
- *    - Used when the user picks non-square aspect ratios (3:4, 4:3, 16:9, 9:16)
- *    - Returns binary image stream (detected via magic bytes on the server)
+ * 2. `@cf/black-forest-labs/flux-2-klein-4b`
+ *    - Official non-deprecated replacement for SDXL-Lightning (deprecated 2026-11-20)
+ *    - Accepts `multipart/form-data` with `prompt`, `width`, `height`
+ *    - Fixed 4-step distilled inference (`steps` cannot be changed)
+ *    - Returns JSON `{ result: { image: "<base64 JPEG>" } }`
  */
 export const FLUX_MODEL_ID = "@cf/black-forest-labs/flux-1-schnell" as const;
-export const SDXL_LIGHTNING_MODEL_ID = "@cf/bytedance/stable-diffusion-xl-lightning" as const;
+export const FLUX_2_KLEIN_MODEL_ID = "@cf/black-forest-labs/flux-2-klein-4b" as const;
 
 export const STYLE_PRESETS = [
   "Cinematic",
@@ -50,6 +52,7 @@ export const ASPECT_RATIO_OPTIONS = [
     height: 1024,
     model: FLUX_MODEL_ID,
     modelLabel: "FLUX.1 Schnell",
+    supportsSteps: true,
     description: "Square · 1024×1024",
   },
   {
@@ -57,8 +60,9 @@ export const ASPECT_RATIO_OPTIONS = [
     label: "3:4",
     width: 768,
     height: 1024,
-    model: SDXL_LIGHTNING_MODEL_ID,
-    modelLabel: "SDXL Lightning",
+    model: FLUX_2_KLEIN_MODEL_ID,
+    modelLabel: "FLUX.2 Klein 4B",
+    supportsSteps: false,
     description: "Portrait · 768×1024",
   },
   {
@@ -66,8 +70,9 @@ export const ASPECT_RATIO_OPTIONS = [
     label: "4:3",
     width: 1024,
     height: 768,
-    model: SDXL_LIGHTNING_MODEL_ID,
-    modelLabel: "SDXL Lightning",
+    model: FLUX_2_KLEIN_MODEL_ID,
+    modelLabel: "FLUX.2 Klein 4B",
+    supportsSteps: false,
     description: "Classic · 1024×768",
   },
   {
@@ -75,8 +80,9 @@ export const ASPECT_RATIO_OPTIONS = [
     label: "16:9",
     width: 1024,
     height: 576,
-    model: SDXL_LIGHTNING_MODEL_ID,
-    modelLabel: "SDXL Lightning",
+    model: FLUX_2_KLEIN_MODEL_ID,
+    modelLabel: "FLUX.2 Klein 4B",
+    supportsSteps: false,
     description: "Widescreen · 1024×576",
   },
   {
@@ -84,8 +90,9 @@ export const ASPECT_RATIO_OPTIONS = [
     label: "9:16",
     width: 576,
     height: 1024,
-    model: SDXL_LIGHTNING_MODEL_ID,
-    modelLabel: "SDXL Lightning",
+    model: FLUX_2_KLEIN_MODEL_ID,
+    modelLabel: "FLUX.2 Klein 4B",
+    supportsSteps: false,
     description: "Vertical · 576×1024",
   },
 ] as const;
@@ -106,7 +113,7 @@ export function getAspectRatioSpec(id: AspectRatioId) {
 
 export function modelDisplayName(modelId: string): string {
   if (modelId === FLUX_MODEL_ID) return "FLUX.1 Schnell";
-  if (modelId === SDXL_LIGHTNING_MODEL_ID) return "SDXL Lightning";
+  if (modelId === FLUX_2_KLEIN_MODEL_ID) return "FLUX.2 Klein 4B";
   return modelId;
 }
 

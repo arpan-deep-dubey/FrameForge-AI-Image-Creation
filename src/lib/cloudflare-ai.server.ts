@@ -1,6 +1,5 @@
 import {
   FLUX_MODEL_ID,
-  SDXL_LIGHTNING_MODEL_ID,
   STYLE_MODIFIERS,
   getAspectRatioSpec,
   type AspectRatioId,
@@ -14,6 +13,7 @@ export type GeneratedImageResult = {
   model: string;
   width: number;
   height: number;
+  steps: number;
   providerMode: "binding" | "rest";
 };
 
@@ -73,11 +73,12 @@ function buildStyledPrompt(prompt: string, style: StylePreset): string {
 }
 
 /**
- * Invokes Cloudflare Workers AI server-side.
+ * Invokes Cloudflare Workers AI server-side:
+ *   - `1:1` (1024×1024): `@cf/black-forest-labs/flux-1-schnell` (JSON: `{ prompt, steps }`)
+ *   - `3:4 / 4:3 / 16:9 / 9:16`: `@cf/black-forest-labs/flux-2-klein-4b` (multipart FormData: `prompt`, `width`, `height`, fixed 4 steps)
  *
- * 1. When deployed to Cloudflare Workers, uses the native `env.AI` binding (preferred — no API token needed).
- * 2. When running locally outside Wrangler, falls back to the Cloudflare Workers AI REST API
- *    using server-only `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` environment variables.
+ * Uses the native `env.AI` binding on Cloudflare Workers (no API token needed in production!),
+ * and falls back to the Cloudflare REST API with server-only `.env` credentials for local Node dev.
  */
 export async function generateImageWithCloudflareAI(params: {
   prompt: string;
@@ -87,26 +88,32 @@ export async function generateImageWithCloudflareAI(params: {
 }): Promise<GeneratedImageResult> {
   const spec = getAspectRatioSpec(params.aspectRatio);
   const fullPrompt = buildStyledPrompt(params.prompt, params.style);
-  const safeSteps = Math.max(4, Math.min(8, Math.round(params.steps)));
-
-  // Only pass parameters genuinely supported by each model.
-  const modelInputs: Record<string, unknown> =
-    spec.model === FLUX_MODEL_ID
-      ? {
-          prompt: fullPrompt,
-          steps: safeSteps,
-        }
-      : {
-          prompt: fullPrompt,
-          width: spec.width,
-          height: spec.height,
-          num_steps: safeSteps,
-          negative_prompt: "blurry, low quality, distorted, watermark, text overlay, deformed",
-        };
+  const isFlux1 = spec.model === FLUX_MODEL_ID;
+  const effectiveSteps = spec.supportsSteps ? Math.max(4, Math.min(8, Math.round(params.steps))) : 4;
 
   const binding = getAiBinding();
   if (binding) {
-    const raw = await binding.run(spec.model, modelInputs);
+    let raw: unknown;
+    if (isFlux1) {
+      raw = await binding.run(spec.model, {
+        prompt: fullPrompt,
+        steps: effectiveSteps,
+      });
+    } else {
+      // FLUX.2 Klein 4B requires multipart form data wrapped in a Response for `env.AI.run`.
+      const form = new FormData();
+      form.append("prompt", fullPrompt);
+      form.append("width", String(spec.width));
+      form.append("height", String(spec.height));
+      const formResponse = new Response(form);
+      raw = await binding.run(spec.model, {
+        multipart: {
+          body: formResponse.body,
+          contentType: formResponse.headers.get("content-type") ?? "multipart/form-data",
+        },
+      });
+    }
+
     const bytes = await normalizeModelOutput(raw);
     if (bytes.length < 512) {
       throw new Error("Generated image appears empty. Please try a different prompt.");
@@ -117,6 +124,7 @@ export async function generateImageWithCloudflareAI(params: {
       model: spec.model,
       width: spec.width,
       height: spec.height,
+      steps: effectiveSteps,
       providerMode: "binding",
     };
   }
@@ -132,14 +140,27 @@ export async function generateImageWithCloudflareAI(params: {
   }
 
   const endpoint = `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(accountId)}/ai/run/${spec.model}`;
-  const response = await fetch(endpoint, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiToken}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(modelInputs),
-  });
+  let response: Response;
+  if (isFlux1) {
+    response = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiToken}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ prompt: fullPrompt, steps: effectiveSteps }),
+    });
+  } else {
+    const form = new FormData();
+    form.append("prompt", fullPrompt);
+    form.append("width", String(spec.width));
+    form.append("height", String(spec.height));
+    response = await fetch(endpoint, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiToken}` },
+      body: form,
+    });
+  }
 
   if (!response.ok) {
     const errText = await response.text().catch(() => "");
@@ -182,6 +203,7 @@ export async function generateImageWithCloudflareAI(params: {
     model: spec.model,
     width: spec.width,
     height: spec.height,
+    steps: effectiveSteps,
     providerMode: "rest",
   };
 }

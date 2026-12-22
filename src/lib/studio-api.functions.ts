@@ -167,6 +167,7 @@ export const generateImageFn = createServerFn({ method: "POST" })
     const { userId } = await authenticateRequest(getRequest());
     const admin = createSupabaseServerAdminClient();
     const spec = getAspectRatioSpec(data.aspectRatio);
+    const effectiveSteps = spec.supportsSteps ? data.steps : 4;
 
     // 1. Check rate limit in SQL (works across stateless Workers isolates).
     const { data: allowed, error: rateErr } = await admin.rpc("check_generation_rate_limit", {
@@ -191,7 +192,7 @@ export const generateImageFn = createServerFn({ method: "POST" })
         aspect_ratio: spec.id,
         width: spec.width,
         height: spec.height,
-        steps: data.steps,
+        steps: effectiveSteps,
         model: spec.model,
         status: "pending",
         cost: GENERATION_COST,
@@ -283,7 +284,7 @@ export const generateImageFn = createServerFn({ method: "POST" })
           aspectRatio: spec.id,
           width: result.width,
           height: result.height,
-          steps: data.steps,
+          steps: result.steps,
           model: result.model,
           contentType: result.contentType,
           imageUrl: signed.signedUrl,

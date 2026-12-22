@@ -166,18 +166,18 @@ This document tracks every technology genuinely used in FrameForge AI Image Crea
 
 ## Category 3: New Technologies Introduced During Phase 3 & 4
 
-### 1. Cloudflare Workers AI (`@cf/black-forest-labs/flux-1-schnell` & `@cf/bytedance/stable-diffusion-xl-lightning`)
+### 1. Cloudflare Workers AI (`@cf/black-forest-labs/flux-1-schnell` & `@cf/black-forest-labs/flux-2-klein-4b`)
 - **What it is:** Serverless AI inference platform running open-weight image models on Cloudflare's edge GPUs with a free daily allocation (10,000 Neurons/day).
-- **Why it was introduced:** Replaced the mock `setTimeout` + static sample images with real, free-tier text-to-image generation.
+- **Why it was introduced:** Replaced the mock `setTimeout` + static sample images with real, free-tier text-to-image generation. (Note: `stable-diffusion-xl-lightning` was deprecated by Cloudflare on 2026-11-20; we caught it during live testing and upgraded to `flux-2-klein-4b`.)
 - **Where it is used:** `src/lib/cloudflare-ai.server.ts`, `src/lib/generation-config.ts`, `wrangler.jsonc`.
 - **How it works (simple English):**
-  - For **`1:1` square (1024×1024)**, it runs **`FLUX.1 Schnell`** (verified to accept `prompt` + `steps` 1–8 only; returns base64 JPEG).
-  - For **`3:4`, `4:3`, `16:9`, `9:16`**, it runs **`SDXL Lightning`** (verified to support custom `width`/`height` 256–2048; returns binary image stream).
+  - For **`1:1` square (1024×1024)**, it runs **`FLUX.1 Schnell`** (accepts JSON `prompt` + `steps` 4–8; returns base64 JPEG).
+  - For **`3:4`, `4:3`, `16:9`, `9:16`**, it runs **`FLUX.2 Klein 4B`** (accepts `multipart/form-data` with `prompt`, `width`, `height`, fixed 4-step distilled inference; returns base64 JPEG).
   - Server detects exact image format (`PNG`/`JPEG`/`WEBP`) via file magic bytes!
 - **How it connects:** Called only server-side inside `generateImageFn` via the native `env.AI` binding on Cloudflare Workers (or server-only REST API token for local Node dev).
 - **Learn for interviews?** Yes (great AI engineering talking point!).
 - **Interview Q&A:** *Q: Why does your app use two models on Cloudflare Workers AI instead of passing width/height to FLUX.1 Schnell?*  
-  **A:** Cloudflare's FLUX.1 Schnell schema only accepts `prompt` and `steps` and always outputs 1024×1024 square images, so we route non-square ratios to SDXL Lightning which genuinely supports custom `width` and `height`.
+  **A:** Cloudflare's FLUX.1 Schnell schema only accepts `prompt` and `steps` and always outputs 1024×1024 square images, so we route non-square ratios to FLUX.2 Klein 4B which genuinely supports custom `width` and `height` via `multipart/form-data`.
 
 ### 2. Wrangler Config (`wrangler.jsonc`) & Cloudflare Workers AI Binding (`env.AI`)
 - **What it is:** Configuration file telling Cloudflare Workers which runtime flags (`nodejs_compat`) and bindings (`AI`) to attach to your app.
