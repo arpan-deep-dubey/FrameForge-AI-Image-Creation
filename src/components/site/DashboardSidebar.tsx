@@ -11,11 +11,11 @@ import {
   Settings,
   Code2,
   CreditCard,
-  Sparkles,
   LogOut,
   Menu,
   X,
 } from "lucide-react";
+import { BrandLogo } from "./BrandLogo";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { BuyCreditsModal } from "./BuyCreditsModal";
@@ -55,12 +55,9 @@ function SidebarContent({ onNavigate, onOpenCredits }: { onNavigate?: () => void
       <Link
         to="/"
         onClick={onNavigate}
-        className="flex items-center gap-2 px-6 h-16 border-b border-border/60 shrink-0"
+        className="flex items-center px-6 h-16 border-b border-border/60 shrink-0"
       >
-        <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-crimson to-primary grid place-items-center glow-crimson">
-          <Sparkles className="h-4 w-4 text-white" />
-        </div>
-        <span className="font-display text-lg font-semibold">Lumen</span>
+        <BrandLogo />
       </Link>
       <nav className="flex-1 px-3 py-6 space-y-1 overflow-y-auto">
         {items.map((it) => (

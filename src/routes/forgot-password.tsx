@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+﻿import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { ArrowLeft, Mail, Loader2, Check } from "lucide-react";
 import { useState } from "react";
@@ -9,8 +9,8 @@ import s1 from "@/assets/showcase-1.jpg";
 export const Route = createFileRoute("/forgot-password")({
   head: () => ({
     meta: [
-      { title: "Reset password — Lumen" },
-      { name: "description", content: "Reset your Lumen account password." },
+      { title: "Reset password — FrameForge" },
+      { name: "description", content: "Reset your FrameForge account password." },
     ],
   }),
   component: ForgotPassword,

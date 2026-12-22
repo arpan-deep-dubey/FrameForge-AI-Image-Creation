@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+﻿import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { MouseGlow } from "@/components/site/MouseGlow";
@@ -11,8 +11,10 @@ export const Route = createFileRoute("/pricing")({
   component: Pricing,
   head: () => ({
     meta: [
-      { title: "Pricing — Lumen" },
-      { name: "description", content: "Simple, honest pricing for creators and studios." },
+      { title: "Pricing — FrameForge" },
+      { name: "description", content: "Simple, honest pricing for creators and studios using FrameForge." },
+      { property: "og:title", content: "Pricing — FrameForge" },
+      { property: "og:image", content: "/og-image.png" },
     ],
   }),
 });

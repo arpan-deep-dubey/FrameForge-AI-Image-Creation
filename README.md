@@ -1,4 +1,4 @@
-# FrameForge AI Image Creation (Lumen)
+# FrameForge AI Image Creation
 
 A full-stack cinematic AI text-to-image studio built with **React 19**, **TanStack Start**, **Cloudflare Workers AI** (`FLUX.1 Schnell` & `FLUX.2 Klein 4B`), and **Supabase** (PostgreSQL, Auth, Row Level Security, and private Storage).
 

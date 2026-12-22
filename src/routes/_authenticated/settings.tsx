@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+﻿import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { DashboardShell } from "@/components/site/DashboardSidebar";
 import { Loader2, Download } from "lucide-react";
@@ -64,10 +64,10 @@ function Settings() {
   }
 
   return (
-    <DashboardShell title="Settings" subtitle="Tune Lumen to your workflow.">
+    <DashboardShell title="Settings" subtitle="Tune FrameForge to your workflow.">
       <div className="max-w-3xl space-y-4">
         <Section title="Appearance">
-          <Row label="Theme" desc="Lumen is optimized for dark mode.">
+          <Row label="Theme" desc="FrameForge is optimized for dark mode.">
             <span className="text-sm text-muted-foreground">Dark (default)</span>
           </Row>
         </Section>

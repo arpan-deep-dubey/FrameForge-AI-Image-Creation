@@ -5,10 +5,19 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import s1 from "@/assets/showcase-1.jpg";
 import { supabase } from "@/integrations/supabase/client";
+import { BrandLogo } from "@/components/site/BrandLogo";
 
 type AuthSearch = { redirect?: string };
 
 export const Route = createFileRoute("/login")({
+  head: () => ({
+    meta: [
+      { title: "Sign in — FrameForge" },
+      { name: "description", content: "Sign in to FrameForge to create cinematic AI images." },
+      { property: "og:title", content: "Sign in — FrameForge" },
+      { property: "og:image", content: "/og-image.png" },
+    ],
+  }),
   validateSearch: (search: Record<string, unknown>): AuthSearch => ({
     redirect: typeof search.redirect === "string" ? search.redirect : undefined,
   }),
@@ -70,7 +79,7 @@ export function AuthShell({ title, subtitle, mode }: { title: string; subtitle: 
           navigate({ to: "/login", replace: true });
           return;
         }
-        toast.success("Welcome to Lumen");
+        toast.success("Welcome to FrameForge");
       } else {
         const { error: err } = await supabase.auth.signInWithPassword({ email, password });
         if (err) throw err;
@@ -112,15 +121,12 @@ export function AuthShell({ title, subtitle, mode }: { title: string; subtitle: 
         <img src={s1} alt="" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-br from-background/40 via-background/70 to-background" />
         <div className="relative h-full p-12 flex flex-col justify-between">
-          <Link to="/" className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-crimson to-primary grid place-items-center glow-crimson">
-              <Sparkles className="h-4 w-4" />
-            </div>
-            <span className="font-display text-lg font-semibold">Lumen</span>
+          <Link to="/" className="inline-flex items-center">
+            <BrandLogo />
           </Link>
           <div>
             <p className="font-display text-3xl leading-tight max-w-md">
-              "Lumen is the closest thing to a co-director I've ever used."
+              "FrameForge is the closest thing to a co-director I've ever used."
             </p>
             <p className="mt-4 text-sm text-muted-foreground">— Iris Nakamura, OBSCURA</p>
           </div>
@@ -202,7 +208,7 @@ export function AuthShell({ title, subtitle, mode }: { title: string; subtitle: 
 
           <p className="mt-6 text-sm text-muted-foreground text-center">
             {mode === "login" ? (
-              <>New to Lumen? <Link to="/signup" className="text-foreground hover:text-primary">Create account</Link></>
+              <>New to FrameForge? <Link to="/signup" className="text-foreground hover:text-primary">Create account</Link></>
             ) : (
               <>Already have an account? <Link to="/login" className="text-foreground hover:text-primary">Sign in</Link></>
             )}

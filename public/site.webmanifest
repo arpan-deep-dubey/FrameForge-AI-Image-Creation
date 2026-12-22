@@ -1,0 +1,21 @@
+{
+  "name": "FrameForge — Cinematic AI Image Generation",
+  "short_name": "FrameForge",
+  "description": "Generate stunning, cinematic AI images from text with FrameForge.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0e090a",
+  "theme_color": "#0e090a",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

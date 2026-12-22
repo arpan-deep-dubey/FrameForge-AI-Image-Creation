@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+﻿import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles, Zap, Layers, Image as ImageIcon, Wand2, ShieldCheck, Coins, Check, ChevronDown, Star } from "lucide-react";
 import { useState } from "react";
@@ -57,7 +57,7 @@ function Hero() {
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-xs text-muted-foreground mb-6">
             <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse-glow" />
-            New — Lumen v4 model is live
+            New — FrameForge AI model is live
           </div>
           <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-semibold leading-[0.95] tracking-tight">
             Imagine anything.
@@ -65,7 +65,7 @@ function Hero() {
             <span className="text-gradient animate-gradient">Render everything.</span>
           </h1>
           <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Lumen is a cinematic AI image studio. Turn a sentence into gallery-grade visuals in seconds — with the depth, grain, and mood of real film.
+            FrameForge is a cinematic AI image studio. Turn a sentence into gallery-grade visuals in seconds — with the depth, grain, and mood of real film.
           </p>
         </motion.div>
 
@@ -119,7 +119,7 @@ function Hero() {
             >
               <img src={c.src} alt="" className="w-full h-full object-cover" loading="lazy" />
               <div className="absolute inset-x-0 bottom-0 p-2 text-[10px] bg-gradient-to-t from-black/80 to-transparent">
-                Lumen v4
+                FrameForge AI
               </div>
             </motion.div>
           ))}
@@ -200,7 +200,7 @@ function Showcase() {
             <div>
               <p className="text-xs uppercase tracking-widest text-primary/80 mb-3">The gallery</p>
               <h2 className="font-display text-4xl md:text-6xl font-semibold tracking-tight max-w-xl">
-                Made with Lumen. <span className="text-gradient">This week.</span>
+                Made with FrameForge. <span className="text-gradient">This week.</span>
               </h2>
             </div>
             <Link to="/generate" className="text-sm text-muted-foreground hover:text-foreground inline-flex items-center gap-1">
@@ -302,9 +302,9 @@ function Pricing() {
 }
 
 const testimonials = [
-  { name: "Iris Nakamura", role: "Art Director, OBSCURA", body: "Lumen replaced three tools in our pipeline. The output is genuinely film-grade — grain, depth, all of it.", stars: 5 },
+  { name: "Iris Nakamura", role: "Art Director, OBSCURA", body: "FrameForge replaced three tools in our pipeline. The output is genuinely film-grade — grain, depth, all of it.", stars: 5 },
   { name: "Marco Bellini", role: "Founder, PARALLAX", body: "The prompt enhancer alone saved us hours a week. Our team ships mood boards in the morning now.", stars: 5 },
-  { name: "Sasha Volkov", role: "Photographer", body: "I use Lumen to plan shoots. It's the fastest way from an idea to a shareable frame I've ever used.", stars: 5 },
+  { name: "Sasha Volkov", role: "Photographer", body: "I use FrameForge to plan shoots. It's the fastest way from an idea to a shareable frame I've ever used.", stars: 5 },
 ];
 
 function Testimonials() {
@@ -349,7 +349,7 @@ function Testimonials() {
 
 const faqs = [
   { q: "How does the credit system work?", a: "Every generation uses credits based on resolution and mode. Failed generations are always free. Unused credits roll over on Pro." },
-  { q: "Can I use Lumen commercially?", a: "Yes. On Pro and Enterprise, every image is yours to use commercially with no attribution required." },
+  { q: "Can I use FrameForge commercially?", a: "Yes. On Pro and Enterprise, every image is yours to use commercially with no attribution required." },
   { q: "Do you train on my prompts or images?", a: "Never. Your prompts and outputs are private by default and never used to train our models." },
   { q: "Is there an API?", a: "Yes — REST and streaming endpoints, generous rate limits, and SDKs for TypeScript and Python." },
   { q: "Can I cancel anytime?", a: "Anytime. Your plan stays active until the end of the billing period, no questions." },

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 import { DashboardShell } from "@/components/site/DashboardSidebar";
 import { Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -47,7 +47,7 @@ function Profile() {
   }
 
   return (
-    <DashboardShell title="Profile" subtitle="How you appear across Lumen.">
+    <DashboardShell title="Profile" subtitle="How you appear across FrameForge.">
       <div className="max-w-2xl space-y-6">
         <div className="rounded-2xl p-6 glass">
           <div className="flex items-center gap-5">

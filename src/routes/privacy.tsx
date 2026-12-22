@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { MouseGlow } from "@/components/site/MouseGlow";
@@ -9,10 +9,10 @@ export const Route = createFileRoute("/privacy")({
   component: PrivacyPage,
   head: () => ({
     meta: [
-      { title: "Privacy Policy — Lumen" },
-      { name: "description", content: "Learn how Lumen collects, uses, and protects your personal information." },
-      { property: "og:title", content: "Privacy Policy — Lumen" },
-      { property: "og:description", content: "How Lumen handles your data, prompts, and generated images." },
+      { title: "Privacy Policy — FrameForge" },
+      { name: "description", content: "Learn how FrameForge collects, uses, and protects your personal information." },
+      { property: "og:title", content: "Privacy Policy — FrameForge" },
+      { property: "og:description", content: "How FrameForge handles your data, prompts, and generated images." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -33,7 +33,7 @@ const sections = [
   {
     icon: Cookie,
     title: "3. Cookies and Analytics",
-    text: `Lumen uses cookies and similar technologies to remember your session, understand usage patterns, and improve performance. You can manage cookie preferences through your browser settings.`,
+    text: `FrameForge uses cookies and similar technologies to remember your session, understand usage patterns, and improve performance. You can manage cookie preferences through your browser settings.`,
   },
   {
     icon: Cloud,
@@ -53,7 +53,7 @@ const sections = [
   {
     icon: Mail,
     title: "7. Contact Us",
-    text: `For questions about this Privacy Policy or your data, contact us at support@lumenai.app.`,
+    text: `For questions about this Privacy Policy or your data, contact us at support@frameforge.app.`,
   },
 ];
 
@@ -78,7 +78,7 @@ function PrivacyPage() {
             <Reveal>
               <div className="rounded-2xl p-6 md:p-8 glass">
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  This Privacy Policy explains how Lumen AI, Inc. ("Lumen", "we", "us") collects, uses, and protects your personal information when you use our AI image generation platform.
+                  This Privacy Policy explains how FrameForge ("FrameForge", "we", "us") collects, uses, and protects your personal information when you use our AI image generation platform.
                 </p>
               </div>
             </Reveal>

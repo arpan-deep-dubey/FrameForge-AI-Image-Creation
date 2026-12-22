@@ -2,7 +2,8 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { useState } from "react";
-import { Menu, X, Sparkles, LogOut, LayoutDashboard } from "lucide-react";
+import { Menu, X, LogOut, LayoutDashboard } from "lucide-react";
+import { BrandLogo } from "./BrandLogo";
 import { supabase } from "@/integrations/supabase/client";
 import { useProfile, displayNameOf, initialsOf } from "@/hooks/useAuth";
 
@@ -40,11 +41,8 @@ export function Navbar() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-        <Link to="/" className="flex items-center gap-2 group">
-          <div className="relative h-8 w-8 rounded-lg bg-gradient-to-br from-crimson to-primary grid place-items-center glow-crimson">
-            <Sparkles className="h-4 w-4 text-white" />
-          </div>
-          <span className="font-display text-lg font-semibold tracking-tight">Lumen</span>
+        <Link to="/" className="flex items-center group">
+          <BrandLogo />
         </Link>
         <nav className="hidden md:flex items-center gap-1">
           {nav.map((n) => (

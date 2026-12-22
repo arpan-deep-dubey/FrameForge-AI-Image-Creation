@@ -1,19 +1,16 @@
 import { Link } from "@tanstack/react-router";
-import { Sparkles } from "lucide-react";
+import { BrandLogo } from "./BrandLogo";
 
 export function Footer() {
   return (
     <footer className="relative mt-32 border-t border-border/60">
       <div className="mx-auto max-w-7xl px-6 py-16 grid gap-12 md:grid-cols-5">
         <div className="md:col-span-2">
-          <div className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-crimson to-primary grid place-items-center">
-              <Sparkles className="h-4 w-4 text-white" />
-            </div>
-            <span className="font-display text-lg font-semibold">Lumen</span>
-          </div>
+          <Link to="/" className="inline-flex items-center">
+            <BrandLogo />
+          </Link>
           <p className="mt-4 text-sm text-muted-foreground max-w-xs">
-            FrameForge AI Image Creation — cinematic text-to-image generation powered by Cloudflare Workers AI and Supabase.
+            Cinematic AI text-to-image generation for creators, studios, and teams — powered by Cloudflare Workers AI and Supabase.
           </p>
         </div>
         {[
@@ -62,7 +59,7 @@ export function Footer() {
       </div>
       <div className="border-t border-border/60 py-6">
         <div className="mx-auto max-w-7xl px-6 flex flex-wrap items-center justify-between gap-4 text-xs text-muted-foreground">
-          <p>© 2026 FrameForge (Lumen). All rights reserved.</p>
+          <p>© 2026 FrameForge. All rights reserved.</p>
           <p>Built on free-tier Cloudflare Workers AI & Supabase.</p>
         </div>
       </div>

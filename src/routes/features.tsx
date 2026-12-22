@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { MouseGlow } from "@/components/site/MouseGlow";
@@ -9,8 +9,10 @@ export const Route = createFileRoute("/features")({
   component: Features,
   head: () => ({
     meta: [
-      { title: "Features — Lumen" },
-      { name: "description", content: "Everything Lumen ships: fast generation, HD upscaling, prompt enhancement, and more." },
+      { title: "Features — FrameForge" },
+      { name: "description", content: "Everything FrameForge ships: real FLUX image generation, style presets, aspect ratios, and private storage." },
+      { property: "og:title", content: "Features — FrameForge" },
+      { property: "og:image", content: "/og-image.png" },
     ],
   }),
 });
@@ -39,7 +41,7 @@ function Features() {
                 Built to <span className="text-gradient">render</span>.
               </h1>
               <p className="mt-6 text-lg text-muted-foreground max-w-2xl">
-                Every tool a modern studio needs — nothing you don't. Explore what makes Lumen the default choice for teams shipping visuals every day.
+                Every tool a modern studio needs — nothing you don't. Explore what makes FrameForge the default choice for teams shipping visuals every day.
               </p>
             </div>
           </Reveal>

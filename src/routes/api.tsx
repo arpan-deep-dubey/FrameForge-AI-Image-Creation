@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { MouseGlow } from "@/components/site/MouseGlow";
@@ -10,11 +10,13 @@ export const Route = createFileRoute("/api")({
   component: ApiPage,
   head: () => ({
     meta: [
-      { title: "Architecture & API — Lumen" },
+      { title: "Architecture & API — FrameForge" },
       {
         name: "description",
         content: "How FrameForge keeps Cloudflare Workers AI keys secure with server-side RPCs and Supabase RLS.",
       },
+      { property: "og:title", content: "Architecture & API — FrameForge" },
+      { property: "og:image", content: "/og-image.png" },
     ],
   }),
 });

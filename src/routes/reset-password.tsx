@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+﻿import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { Lock, Loader2, Check, ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -9,8 +9,8 @@ import s1 from "@/assets/showcase-1.jpg";
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
     meta: [
-      { title: "New password — Lumen" },
-      { name: "description", content: "Set a new password for your Lumen account." },
+      { title: "New password — FrameForge" },
+      { name: "description", content: "Set a new password for your FrameForge account." },
     ],
   }),
   component: ResetPassword,
@@ -105,7 +105,7 @@ function ResetPassword() {
             <ArrowLeft className="h-3 w-3" /> Back to sign in
           </Link>
           <h1 className="font-display text-3xl font-semibold">Set new password</h1>
-          <p className="text-sm text-muted-foreground mt-1">Choose a strong password for your Lumen account.</p>
+          <p className="text-sm text-muted-foreground mt-1">Choose a strong password for your FrameForge account.</p>
 
           {checking ? (
             <div className="mt-8 rounded-2xl p-6 glass flex items-center gap-3 text-sm text-muted-foreground">
