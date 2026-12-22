@@ -9,12 +9,25 @@
 --   * Generated images live in a private Storage bucket scoped per user folder (<user_id>/<file>).
 
 -- ---------------------------------------------------------------------------
--- 1. Ensure profiles also allows users to delete their own profile row
+-- 0. Explicit schema & base-role permissions (required when automatic API
+--    access / automatic GRANTs are disabled in hardened Supabase projects)
 -- ---------------------------------------------------------------------------
+GRANT USAGE ON SCHEMA public TO authenticated, service_role;
+
+-- ---------------------------------------------------------------------------
+-- 1. Ensure profiles has explicit grants and allows users to delete own row
+-- ---------------------------------------------------------------------------
+REVOKE ALL ON public.profiles FROM anon;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.profiles TO authenticated;
+GRANT ALL ON public.profiles TO service_role;
+
 DROP POLICY IF EXISTS "Users can delete their own profile" ON public.profiles;
 CREATE POLICY "Users can delete their own profile"
   ON public.profiles FOR DELETE TO authenticated
   USING (auth.uid() = id);
+
+-- Ensure trigger helper function is not callable via the Data API.
+REVOKE EXECUTE ON FUNCTION public.set_updated_at() FROM PUBLIC, anon, authenticated;
 
 -- ---------------------------------------------------------------------------
 -- 2. user_credits: authoritative credit balance & plan (server-controlled)
@@ -28,6 +41,7 @@ CREATE TABLE IF NOT EXISTS public.user_credits (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+REVOKE ALL ON public.user_credits FROM anon, authenticated;
 GRANT SELECT ON public.user_credits TO authenticated;
 GRANT ALL ON public.user_credits TO service_role;
 
@@ -136,6 +150,7 @@ CREATE TABLE IF NOT EXISTS public.user_settings (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+REVOKE ALL ON public.user_settings FROM anon, authenticated;
 GRANT SELECT, INSERT, UPDATE ON public.user_settings TO authenticated;
 GRANT ALL ON public.user_settings TO service_role;
 
