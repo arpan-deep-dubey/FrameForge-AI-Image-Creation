@@ -2,7 +2,8 @@
 
 A full-stack cinematic AI text-to-image studio built with **React 19**, **TanStack Start**, **Cloudflare Workers AI** (`FLUX.1 Schnell` & `FLUX.2 Klein 4B`), and **Supabase** (PostgreSQL, Auth, Row Level Security, and private Storage).
 
-> **100% Free-Tier Friendly:** Designed to run on Cloudflare Workers Free (10,000 Neurons/day) + Supabase Free tier with zero paid billing required.
+> **Live Demo:** https://frameforge-ai-image-creation.arpandubey21.workers.dev/  
+> **100% Free-Tier Friendly:** Deployed on Cloudflare Workers Free (10,000 Neurons/day) + Supabase Free tier with zero paid billing required.
 
 ---
 
