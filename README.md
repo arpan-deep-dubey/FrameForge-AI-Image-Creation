@@ -147,6 +147,7 @@ npm run build
 
 ## Security Highlights
 
+- **Zero Lovable Runtime Dependencies:** Runs independently on standard Vite + TanStack Start + Nitro + Supabase + Cloudflare Workers.
 - All private keys (`SUPABASE_SECRET_KEY`, `CLOUDFLARE_API_TOKEN`) stay strictly server-side.
 - Production AI uses Cloudflare's native **`env.AI` binding** (no static AI token that could expire or leak).
 - Every database table enables Row Level Security (RLS) with explicit `GRANT`/`REVOKE` permissions (compatible with Supabase projects where automatic API access is disabled).

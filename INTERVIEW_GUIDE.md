@@ -62,7 +62,7 @@ Socho FrameForge ek 3-floor ki building hai:
 ## 4. Technologies Genuinely Used in the Final Project
 
 - **From your resume:** HTML, CSS, JavaScript, SQL, REST APIs, Dynamic UI Rendering, Git & GitHub, DBMS, OOP concepts, Software Engineering Fundamentals
-- **Existing Lovable stack:** React 19, TypeScript, TanStack Start, TanStack Router, TanStack React Query, Tailwind CSS v4, Radix UI / shadcn-ui, Framer Motion, Lucide Icons, Sonner, Vite 8, Nitro 3, Supabase (PostgreSQL, Auth, Storage), Zod
+- **Existing full-stack web stack:** React 19, TypeScript, TanStack Start, TanStack Router, TanStack React Query, Tailwind CSS v4, Radix UI / shadcn-ui, Framer Motion, Lucide Icons, Sonner, Vite 8, Nitro 3, Supabase (PostgreSQL, Auth, Storage), Zod
 - **Introduced during development:** Cloudflare Workers AI (`flux-1-schnell` & `flux-2-klein-4b`), Cloudflare Workers (`wrangler.jsonc` + `env.AI` binding), Node.js `AsyncLocalStorage`
 
 *(Not used: Python, C/C++.)*
@@ -83,7 +83,7 @@ Socho FrameForge ek 3-floor ki building hai:
 5. **Q: Why use TanStack React Query instead of plain `useState`?**  
    A: React Query caches server responses under query keys (`["studio", "overview"]`), shares live credits across the sidebar/dashboard/generator without duplicate fetches, and supports optimistic UI updates with automatic rollback.
 6. **Q: How did you make sure no mock data remained?**  
-   A: I replaced the `localStorage` store (`lumen.studio.v1`) and static showcase image cycling with real PostgreSQL tables, private Storage signed URLs, and live Cloudflare Workers AI inference.
+   A: I replaced the initial browser `localStorage` prototype store and static showcase image cycling with real PostgreSQL tables, private Storage signed URLs, and live Cloudflare Workers AI inference.
 
 ### AI Engineering
 7. **Q: Why does FrameForge use two AI models (`flux-1-schnell` and `flux-2-klein-4b`)?**  
@@ -93,7 +93,7 @@ Socho FrameForge ek 3-floor ki building hai:
 9. **Q: How do the request payloads differ between FLUX.1 Schnell and FLUX.2 Klein 4B?**  
    A: FLUX.1 Schnell accepts JSON `{ prompt, steps }` (`4–8`). FLUX.2 Klein 4B requires `multipart/form-data` with `prompt`, `width`, `height`, and uses fixed 4-step distilled inference (so we wrap `FormData` in a `Response` for `env.AI.run`).
 10. **Q: Why did you remove the Reference Image upload dropzone from the UI?**  
-    A: It was a placeholder in the original Lovable template. Rather than simulate unsupported functionality, we honestly keep the UI aligned with verified text-to-image capabilities.
+    A: It was an unimplemented placeholder in the initial prototype. Rather than simulate unsupported functionality, we honestly keep the UI aligned with verified text-to-image capabilities.
 11. **Q: How do style presets work without training separate models?**  
     A: Each preset (`Cinematic`, `Editorial`, `Anime`, `3D Render`, `Product`, `Concept`) maps to a curated prompt modifier appended server-side before invoking the diffusion model.
 12. **Q: How do you determine the correct download file extension (`.jpg`/`.png`/`.webp`)?**  
@@ -138,8 +138,8 @@ Socho FrameForge ek 3-floor ki building hai:
     A: Bindings grant access directly inside Cloudflare's platform without any static secret string that could leak, expire, or need rotation.
 29. **Q: Why use `AsyncLocalStorage` in `src/lib/runtime-env.server.ts`?**  
     A: It isolates Cloudflare's per-request `env` bindings safely across concurrent async requests without risking cross-request overwrites in a shared module variable.
-30. **Q: How do you handle `bun.lock` vs `package-lock.json` during deployment?**  
-    A: Cloudflare auto-detected Lovable's older `bun.lock`, so we explicitly set the build command to `npm ci --no-audit --no-fund && npm run build` so Cloudflare installs the exact synced versions from `package-lock.json`.
+30. **Q: How did you ensure deterministic npm installs during Cloudflare deployment?**  
+    A: We removed the obsolete `bun.lock` / `bunfig.toml` files and use `npm ci --no-audit --no-fund && npm run build` so Cloudflare installs the exact synced versions from `package-lock.json`.
 
 ---
 

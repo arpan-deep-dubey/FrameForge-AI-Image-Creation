@@ -1,4 +1,4 @@
--- FrameForge AI Image Creation (Lumen) — Core Schema Migration
+-- FrameForge AI Image Creation — Core Schema Migration
 -- Compatible with a fresh, independent free-tier Supabase project.
 -- Run this migration AFTER 20260731074541 and 20260731074602 migrations.
 -- Security design:
